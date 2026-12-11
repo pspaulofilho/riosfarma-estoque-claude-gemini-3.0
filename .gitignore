@@ -1,0 +1,12 @@
+node_modules/
+tests/output/
+dist/*.zip
+.claude/
+# Nunca versionar dados da empresa
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.ods
+*backup*.json
+RIOSFARMA_backup_*.json

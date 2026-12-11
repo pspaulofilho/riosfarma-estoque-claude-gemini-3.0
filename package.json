@@ -1,0 +1,22 @@
+{
+  "name": "riosfarma-estoque",
+  "version": "8.2.0",
+  "private": true,
+  "description": "RIOSFARMA — Gestão de Estoque e Pulmão (sistema local, IndexedDB)",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node scripts/serve.js 3000",
+    "start": "node scripts/serve.js 3000",
+    "build": "node scripts/build.js",
+    "lint": "node -e \"const fs=require('fs'),p=require('path'),cp=require('child_process');function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory()&&!f.includes('vendor'))w(f);else if(e.isFile()&&f.endsWith('.js'))cp.execFileSync(process.execPath,['--check',f],{stdio:'inherit'});}}w('frontend/js');w('scripts');w('tests');\"",
+    "test": "node tests/run-tests.js",
+    "serve": "node scripts/serve.js 3000"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.0.1",
+    "pdfjs-dist": "^3.11.174",
+    "xlsx": "^0.18.5"
+  }
+}

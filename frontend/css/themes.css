@@ -1,0 +1,71 @@
+/* RIOSFARMA — Temas: somente "Claro vivo" (padrão) e "Escuro". Base azul, laranja e branco. */
+:root,
+[data-theme="vivo"] {
+  --brand-blue: #0b3b94;
+  --brand-blue-2: #1452c9;
+  --brand-orange: #f7821b;
+  --brand-orange-2: #e36a00;
+  --bg: #f2f6ff;
+  --surface: #ffffff;
+  --surface-2: #eaf0fc;
+  --border: #c9d6f0;
+  --text: #0f1d3a;
+  --muted: #4a5a7a;
+  --link: #0b4fd1;
+  --topbar-bg: linear-gradient(90deg, #0b3b94 0%, #1452c9 100%);
+  --topbar-text: #ffffff;
+  --sidebar-bg: #0b3b94;
+  --sidebar-text: #e9f0ff;
+  --sidebar-active-bg: #f7821b;
+  --sidebar-active-text: #ffffff;
+  --sidebar-hover: rgba(255, 255, 255, 0.12);
+  --focus: #f7821b;
+  --ok: #0f8a3c; --ok-bg: #dcf7e5;
+  --warn: #9a4b00; --warn-bg: #fff0dc;
+  --err: #c0182b; --err-bg: #ffe2e5;
+  --info: #0b4fd1; --info-bg: #e2ecff;
+  --purple: #6b2bc4; --purple-bg: #efe4ff;
+  --gray: #4f5b6e; --gray-bg: #e8ecf2;
+  --cell-occ: #1452c9; --cell-occ-text: #ffffff;
+  --cell-empty: #ffffff; --cell-empty-border: #12a150; --cell-empty-text: #0f7a36;
+  --cell-block: #8a94a6;
+  --cell-unknown: #f2f4f8;
+  --cell-none: repeating-linear-gradient(45deg, #e6e9ef 0 6px, #f6f7fa 6px 12px);
+  --shadow: 0 1px 2px rgba(11, 59, 148, 0.08), 0 4px 14px rgba(11, 59, 148, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="escuro"] {
+  --brand-blue: #6ea0ff;
+  --brand-blue-2: #8fb6ff;
+  --brand-orange: #ff9a3d;
+  --brand-orange-2: #ffb26b;
+  --bg: #0b1220;
+  --surface: #121b2e;
+  --surface-2: #1a2540;
+  --border: #2c3b5e;
+  --text: #e8eefc;
+  --muted: #a8b5d3;
+  --link: #9cc0ff;
+  --topbar-bg: linear-gradient(90deg, #0a1a3f 0%, #10275c 100%);
+  --topbar-text: #ffffff;
+  --sidebar-bg: #0e1830;
+  --sidebar-text: #d6e2ff;
+  --sidebar-active-bg: #ff9a3d;
+  --sidebar-active-text: #1b0d00;
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+  --focus: #ffb26b;
+  --ok: #5fe08f; --ok-bg: #12351f;
+  --warn: #ffc27a; --warn-bg: #3a2610;
+  --err: #ff8a95; --err-bg: #3d1419;
+  --info: #9cc0ff; --info-bg: #14264a;
+  --purple: #c9a4ff; --purple-bg: #2b1a47;
+  --gray: #c3cbe0; --gray-bg: #273149;
+  --cell-occ: #2f6ae0; --cell-occ-text: #ffffff;
+  --cell-empty: #0f2a1a; --cell-empty-border: #3fcf7a; --cell-empty-text: #8ff0b5;
+  --cell-block: #5d6880;
+  --cell-unknown: #1a2236;
+  --cell-none: repeating-linear-gradient(45deg, #1a2133 0 6px, #141a29 6px 12px);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}

@@ -1,0 +1,12 @@
+PRAGMA journal_mode=WAL;
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password TEXT NOT NULL, role TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expiry INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS stock(id INTEGER PRIMARY KEY, endereco TEXT, codigo TEXT, descricao TEXT, sequencia INTEGER, lote TEXT, fornecedor TEXT, classificacao TEXT, validade TEXT, grupo TEXT, estoque REAL);
+CREATE INDEX IF NOT EXISTS stock_code ON stock(codigo,endereco);
+CREATE TABLE IF NOT EXISTS locations(endereco TEXT PRIMARY KEY, capacidade REAL DEFAULT 0, bloqueado INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS fixed(endereco TEXT PRIMARY KEY, codigo TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS imports(id INTEGER PRIMARY KEY, data TEXT, usuario TEXT, arquivo TEXT, quantidade INTEGER, modo TEXT, snapshot TEXT);
+CREATE TABLE IF NOT EXISTS tasks(id INTEGER PRIMARY KEY, data TEXT, usuario TEXT, payload TEXT, status TEXT, responsavel TEXT, observacao TEXT);
+CREATE TABLE IF NOT EXISTS inventory(id INTEGER PRIMARY KEY, data TEXT, usuario TEXT, payload TEXT);
+CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, data TEXT, usuario TEXT, acao TEXT, detalhes TEXT);
+CREATE TABLE IF NOT EXISTS config(key TEXT PRIMARY KEY, value TEXT);

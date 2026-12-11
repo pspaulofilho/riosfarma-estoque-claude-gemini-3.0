@@ -1,0 +1,6 @@
+export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const fmt=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:3});export const date=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'—';
+export const pill=(s,cls='')=>`<span class="pill ${cls}">${esc(s)}</span>`;
+export function table(headers,rows){return `<div class="table-scroll"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="empty">Nenhum registro encontrado.</td></tr>`}</tbody></table></div>`}
+export function downloadCsv(name,headers,rows){let clean=v=>{let s=String(v??'');if(/^[=+@-]/.test(s)&&!/^[-+]?[\d,.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};let b=new Blob(['\ufeff'+[headers,...rows].map(r=>r.map(clean).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+export function toast(s,bad=false){let t=document.querySelector('#toast');t.textContent=s;t.className=bad?'show error':'show';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.className='',4500)}

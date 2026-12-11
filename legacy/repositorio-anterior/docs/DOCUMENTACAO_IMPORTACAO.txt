@@ -1,0 +1,40 @@
+IMPORTAÇÃO DE RELATÓRIOS — RIOSFARMA
+
+Agora o seletor permite qualquer extensão. Isso permite anexar um arquivo para revisão, mas não significa que qualquer conteúdo possa ser convertido automaticamente em estoque.
+
+LEITURA DIRETA
+Excel: XLSX, XLS binário antigo, XLSM, XLSB, XLTX, XLTM e XLT. Arquivos XLA/XLAM podem ser lidos quando contêm planilhas com dados; suplementos sem tabelas não constituem relatórios. Macros não são executadas.
+Outras planilhas: ODS, FODS, XML Spreadsheet, HTML com tabelas, DIF e SLK/SYLK. PRN, DBF e formatos antigos WK1/WK3/WKS podem ser reconhecidos conforme a estrutura, sem garantia para todas as variantes.
+Texto: CSV, TSV e TXT com colunas separadas por ponto e vírgula, vírgula ou tabulação. UTF-8, UTF-16 e Windows-1252 são reconhecidos. JSON aceita lista de objetos ou propriedade records, stock, produtos ou dados.
+
+PDF E IMAGENS
+PDF, JPG, JPEG, PNG, WEBP, GIF e BMP podem ser visualizados para transcrição. TIFF depende de visualizador externo. Não há OCR nem extração automática de tabelas PDF nesta versão. Nenhum saldo é adivinhado. Os dados podem ser digitados ou colados no campo de revisão.
+
+REVISÃO
+1. Selecione o arquivo, até 25 MB.
+2. Para planilhas com várias abas, escolha a aba desejada ou Todas as abas. A primeira aba é a seleção inicial, claramente indicada.
+3. Confira os dados editáveis. Cabeçalhos reconhecidos são reorganizados para a ordem do sistema. Sem cabeçalho reconhecido, as colunas devem seguir a ordem do modelo CSV disponível na tela.
+4. Clique em Validar relatório. Corrija todos os erros e registros duplicados.
+5. Marque que conferiu os dados e clique em Aplicar relatório ao estoque.
+
+Campos obrigatórios: endereço, código, produto, sequência, validade e estoque. Lote também é obrigatório. Fornecedor, classificação e grupo são preservados quando presentes; confira o grupo para que a regra de controlados possa ser aplicada corretamente. Código deve ser numérico; se tiver zeros à esquerda, guarde como texto no Excel ou use uma máscara numérica de zeros. Datas: DD/MM/AAAA ou AAAA-MM-DD. Quantidades aceitam decimal brasileiro com vírgula ou decimal com ponto, sem separador de milhares em inglês.
+
+LIMITE E EXCEÇÕES
+- Arquivos protegidos por senha, criptografados, corrompidos ou incompatíveis precisam ser desbloqueados ou convertidos no programa de origem.
+- Limite de 100.000 linhas totais e 200 colunas por arquivo de planilha. Linhas vazias muito distantes também podem exceder o limite; remova-as no Excel.
+- Leitura de planilhas tem limite de 60 segundos. Divida arquivos grandes se necessário.
+- Arquivos sem leitor automático permitem transcrição manual, sem aplicar informações automaticamente.
+- A revisão mostra amostra dos primeiros 20 registros e até 100 erros; a validação verifica o conjunto inteiro. Revise o texto completo, não apenas a amostra.
+- Fórmulas usam o resultado já salvo pelo Excel, quando disponível. Se o resultado estiver ausente, abra e salve o arquivo no Excel antes de importar. O sistema não executa macros nem recalcula fórmulas da planilha.
+- Cada importação substitui o estoque atual. Endereços conhecidos sem produto no relatório ficam vazios. Escolha as abas que representam todo o estoque desejado. O histórico anterior é preservado.
+- A leitura é local e funciona offline. Nenhum arquivo é enviado a um serviço externo de conversão.
+
+DESEMPENHO E BIBLIOTECA
+A biblioteca SheetJS Community Edition 0.20.3 foi obtida de https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js e incorporada compactada. Ela só é descompactada ao ler uma planilha. A leitura ocorre em um processo separado do navegador para reduzir travamentos. O HTML ficou maior que a edição otimizada anterior porque agora inclui os leitores dos formatos Excel; não depende de baixar bibliotecas ao abrir.
+Licença Apache 2.0: consulte SheetJS-LICENSE.txt. O texto da licença também está incorporado no HTML.
+
+VALIDAÇÃO
+33 verificações de importação aprovadas com arquivos fictícios, incluindo formatos, seleção de abas, preservação de códigos, revisão obrigatória, erro de data, duplicatas, transcrição manual e operação offline. As fixtures XLTX/XLTM/XLT verificam leitura do conteúdo de planilha sob essas extensões; variantes de modelos reais devem ser conferidas na prévia. Também passaram os 17 testes de alturas, vazios e irregularidades.
+
+SEQUÊNCIA INFORMADA NO RELATÓRIO
+A coluna Sequência (ou Seq) é obrigatória e deve conter um inteiro positivo. O valor informado é preservado, inclusive quando não segue a ordem de validade ou quantidade. Não há cálculo nem renumeração automática. Campos ausentes ou inválidos bloqueiam a aplicação até revisão. As regras de altura e prioridade usam essa sequência. Estoque já salvo só muda após aplicação de um novo relatório.

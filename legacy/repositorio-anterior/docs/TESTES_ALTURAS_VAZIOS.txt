@@ -1,0 +1,17 @@
+OK — Posição conhecida expandida de 00 a 06
+OK — Sequência 3 irregular de 00 a 04 e regular em 05/06
+OK — Sem relatório não afirma vazio
+OK — Após relatório, ausentes ficam vazios
+OK — Sequência alta em fixo também gera alerta
+OK — Capacidade e bloqueio existentes preservados
+OK — Novo relatório substitui saldo antigo e marca endereço ausente vazio
+OK — Histórico anterior preservado
+OK — Expande só posições conhecidas sem inventar ruas ou posições
+OK — Consulta de sequência alta exclui alturas 05/06
+OK — Consulta mostra altura 04 irregular
+OK — Pesquisa filtra irregularidades
+OK — Consulta de endereço mostra produto incorreto
+OK — Mapa apresenta extremos 00 e 06
+OK — Mapa mostra vazio onde havia estoque anterior
+OK — Fluxo não oferece retenção de saldos ausentes
+OK — Sem erros JavaScript

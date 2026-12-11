@@ -1,0 +1,36 @@
+OK — Migração dos usuários preserva senhas e registra auditoria
+OK — Carregamento preserva alterações nos endereços fixos
+OK — Ausência de relatório ou relatório parcial não inventa vazios
+OK — Vazios respeitam saldo zero, cobertura completa e restauração antiga desconhecida
+OK — Baixa quantidade soma produtos e exclui exatamente 500
+OK — Produto esperado: todos os endereços, somas por endereço e somente sequência 1
+OK — Prioridade máxima para sequência 1 em 05/06
+OK — Validade usa três meses de calendário com ajuste do último dia
+OK — Regra anterior dos controlados preservada
+OK — Dashboard exibe contador de vazios
+OK — Ordenação decrescente considera registros além da primeira página
+OK — Ordenação permanece correta na segunda página
+OK — Coluna Motivo removida das sugestões
+OK — Configurações sem Regras de armazenamento
+OK — Página Cadastro de endereços removida do menu
+OK — Menu lateral preserva posição ao navegar
+OK — Único perfil disponível é Empilhador
+OK — Mapa com ímpares à esquerda e pares à direita
+OK — Mapa identifica endereços vazios
+OK — Alerta de produto incorreto no endereço fixo
+OK — Importação exige confirmação da revisão
+OK — Prévia de importação não altera dados
+OK — Importação preserva outros vínculos e confirma endereço da base
+OK — Importação bloqueia endereços duplicados
+OK — Imagem abre para transcrição e revisão sem aplicação automática
+OK — Cadastro transcrito de imagem passa pela revisão e aplicação
+OK — XLSX comprimido preserva zeros à esquerda nos códigos de texto
+OK — Excel XML lê endereços e códigos
+OK — PDF permite conferência sem inventar registros
+OK — Alterar texto invalida a revisão anterior
+OK — Sequência 1 em 05/06 recebe destino antes das demais prioridades
+OK — Alerta inclui limite exato de três meses e exclui o dia seguinte
+OK — Não sugere destino desconhecido nem localização de produto ausente
+OK — Backup mantém estoque, contas e vínculos
+OK — Backup V4 restaura e permite login
+OK — Nenhum erro JavaScript durante os fluxos testados

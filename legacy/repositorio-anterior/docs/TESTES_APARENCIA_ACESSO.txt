@@ -1,0 +1,59 @@
+OK — Login padrão sem configuração inicial ou cadastro
+OK — Senha incorreta não permite entrada
+OK — Mostrar senha
+OK — Ocultar senha
+OK — Acesso padrão entra com perfil Empilhador
+OK — Cadastro removido da área de usuários
+OK — Criação de novos usuários bloqueada também na operação
+OK — Migração preserva estoque, fixos, histórico e credenciais antigas
+OK — Três temas disponíveis nas configurações
+OK — Aplica e salva tema light
+OK — Aplica e salva tema dark
+OK — Aplica e salva tema accessible
+OK — Tema mantido após sair
+OK — Tema mantido após reabrir
+OK — Contraste textual das oito cores operacionais acima de 4,5:1
+OK — Seletor acessível por teclado com foco visível
+OK — Preferência de movimento reduzido respeitada
+OK — Menu abre em tela estreita
+OK — Menu fecha em tela estreita
+OK — Progresso indica leitura concluída
+OK — Progresso indica validação concluída
+OK — Sem erros JavaScript
+OK — Senha padrão não aparece em texto simples no HTML público
+
+Contrastes da legenda:
+[
+  {
+    "text": "✓ Vazio / regular",
+    "ratio": 7.402412617753997
+  },
+  {
+    "text": "■ Ocupado",
+    "ratio": 7.9398333764220705
+  },
+  {
+    "text": "! Atenção",
+    "ratio": 7.837638090029274
+  },
+  {
+    "text": "↓ Baixa quantidade",
+    "ratio": 7.28903365528782
+  },
+  {
+    "text": "⚠ Irregular",
+    "ratio": 6.769357672243246
+  },
+  {
+    "text": "! Prioridade máxima",
+    "ratio": 10.90398568828325
+  },
+  {
+    "text": "⚿ Controlados",
+    "ratio": 7.124811827502586
+  },
+  {
+    "text": "— Indisponível",
+    "ratio": 8.449579383336609
+  }
+]

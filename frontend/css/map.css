@@ -1,0 +1,74 @@
+/* RIOSFARMA — Mapa do pulmão e mapa de fixos. Sem rolagem horizontal: colunas fracionárias e textos que quebram. */
+.legend { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .8rem; margin: .5rem 0 .8rem; }
+.legend .lg { display: inline-flex; align-items: center; gap: .25rem; padding: .1rem .45rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
+.legend .st-ocupado { background: var(--cell-occ); color: var(--cell-occ-text); }
+.legend .st-vazio { border: 2px solid var(--cell-empty-border); color: var(--cell-empty-text); }
+
+.legend .irregular { border: 2px solid var(--err); color: var(--err); }
+.legend .fixo { border: 2px solid var(--brand-orange); color: var(--warn); }
+.legend .ctrl { border-left: 5px solid var(--purple); }
+.legend .none { background: var(--cell-none); }
+
+.map-street { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: .8rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+.map-street h3 { color: var(--brand-blue); margin-bottom: .2rem; }
+[data-theme="escuro"] .map-street h3 { color: var(--text); }
+.map-sides { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); font-weight: 700; margin-bottom: .3rem; }
+.map-grid {
+  display: grid; gap: 3px;
+  grid-template-columns: 2.4rem repeat(var(--h), minmax(0, 1fr)) 3rem 2.4rem repeat(var(--h), minmax(0, 1fr));
+}
+.map-grid .street {
+  /* corredor como "asfalto": cinza-escuro com faixa central amarela tracejada e bordas brancas */
+  background: repeating-linear-gradient(180deg, #ffd21f 0 16px, transparent 16px 28px) center / 4px 100% no-repeat, #3b4049;
+  border-left: 3px solid #f4f4f4; border-right: 3px solid #f4f4f4; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px #2a2e35;
+}
+.map-grid .street span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 900; letter-spacing: .3em; color: #fff; font-size: .85rem; background: #3b4049; padding: .5rem .1rem; border-radius: 4px; }
+[data-theme="escuro"] .map-grid .street { border-color: #9aa3b2; }
+.map-grid .pos { font-weight: 800; font-size: .85rem; display: flex; align-items: center; justify-content: center; background: var(--surface-2); border-radius: 6px; font-variant-numeric: tabular-nums; }
+.map-grid .pos.head, .map-grid .hh { font-size: .68rem; font-weight: 700; color: var(--muted); background: none; text-align: center; align-self: end; }
+.cell {
+  min-width: 0; min-height: 3.1rem; border-radius: 6px; padding: .15rem .2rem; font: inherit; font-size: .72rem; line-height: 1.15; text-align: left;
+  display: flex; flex-direction: column; gap: 1px; border: 1.5px solid var(--border); background: var(--cell-unknown); color: var(--text); overflow: hidden;
+}
+button.cell { cursor: pointer; }
+button.cell:hover { outline: 3px solid var(--brand-orange); outline-offset: -1px; z-index: 1; }
+.cell .h { font-size: .65rem; opacity: .85; font-weight: 700; display: flex; justify-content: space-between; gap: 2px; }
+.cell .h i { font-style: normal; }
+.cell .c { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell .q { font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell.st-ocupado { background: var(--cell-occ); color: var(--cell-occ-text); border-color: var(--cell-occ); }
+.cell.st-vazio { background: var(--cell-empty); color: var(--cell-empty-text); border: 2px solid var(--cell-empty-border); }
+
+.cell.st-sem-info { border-style: dashed; color: var(--muted); }
+.cell.fixo { box-shadow: inset 0 0 0 2px var(--brand-orange); }
+.cell.ctrl { border-left: 5px solid var(--purple); }
+.cell.irregular { border-color: var(--err); box-shadow: 0 0 0 2px var(--err); }
+.cell.dim { opacity: .18; }
+.cell.none { background: var(--cell-none); border: 1px dashed var(--border); color: var(--muted); }
+.cell.placeholder { background: transparent; border: none; }
+
+/* Mapa de fixos */
+.fx-street h3 { margin: .8rem 0 .4rem; color: var(--brand-blue); }
+[data-theme="escuro"] .fx-street h3 { color: var(--text); }
+.fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .5rem; }
+.fx-card { display: flex; flex-direction: column; gap: .25rem; text-align: left; padding: .6rem .7rem; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; border-left: 6px solid var(--brand-orange); }
+.fx-card:hover { outline: 3px solid var(--brand-orange); }
+.fx-card.st-correto { border-left-color: var(--ok); }
+.fx-card.st-incorreto { border-left-color: var(--err); background: var(--err-bg); }
+.fx-card.st-vazio { border-left-color: var(--brand-orange); }
+.fx-card.st-sem-info { border-left-color: var(--gray); }
+.fx-addr { font-weight: 800; display: flex; justify-content: space-between; gap: .4rem; flex-wrap: wrap; }
+.fx-exp { overflow-wrap: anywhere; }
+.fx-found { font-size: .8rem; color: var(--muted); }
+.fx-card.st-incorreto .fx-found { color: var(--err); }
+
+/* Mapa de endereços fixos (situação do produto esperado) */
+.cell.fx-correto { background: var(--ok-bg); color: var(--text); border: 2px solid var(--ok); }
+.cell.fx-vazio { background: var(--warn-bg); color: var(--text); border: 2px dashed var(--brand-orange); }
+.cell.fx-incorreto { background: var(--err-bg); color: var(--text); border: 2px solid var(--err); }
+.cell.fx-sem-info { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+.legend .fx-correto { background: var(--ok-bg); border: 2px solid var(--ok); }
+.legend .fx-vazio { background: var(--warn-bg); border: 2px dashed var(--brand-orange); }
+.legend .fx-incorreto { background: var(--err-bg); border: 2px solid var(--err); }
+.cell.none { background: transparent; border: 1px dashed var(--border); opacity: .5; }

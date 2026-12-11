@@ -1,0 +1,62 @@
+RIOSFARMA — ESTOQUE PULMÃO V4 LOCAL
+Atualização da versão V3, somente para computador. Distribuição pelo GitHub; este envio não solicita publicação do site.
+
+COMO ABRIR E MANTER OS DADOS
+1. No sistema antigo, abra Configurações e baixe um backup JSON.
+2. Baixe e abra frontend/index.html no Chrome ou Edge.
+3. Se os dados existentes aparecerem, confira estoque, usuários e endereços fixos.
+4. Se aparecer a configuração inicial, use “Restaurar backup existente (.json)” e selecione o backup do sistema antigo. Depois entre com a mesma senha.
+5. Guarde o HTML antigo e o backup até concluir sua conferência.
+
+Esta distribuição pública não inclui o cadastro interno inicial de produtos/endereço fixo. Restaure seu backup privado ou importe os vínculos revisados. Não envie backups ou relatórios ao repositório. O sistema mantém o nome e a estrutura do armazenamento anterior. Entretanto, o navegador pode separar o armazenamento de arquivos locais conforme o caminho, perfil ou navegador utilizado; nesses casos, transfira os dados pelo backup. Os dados não ficam dentro do arquivo HTML.
+
+ALTERAÇÕES
+- Dashboard: número de endereços vazios confirmados.
+- Sequência 1 nas alturas 05 e 06 recebe prioridade máxima, inclusive na escolha dos destinos disponíveis. As restrições anteriores continuam sendo respeitadas: endereços fixos, controlados, bloqueios, capacidade e validade.
+- Tabelas: clique no cabeçalho para alternar ordem crescente/decrescente. A ordenação considera todos os registros filtrados antes de paginar. A ordem de consulta não modifica o estoque.
+- Coluna Motivo removida das sugestões, prioridades do dashboard e exportação de sugestões. Mensagens de erro de importação continuam disponíveis para permitir correção.
+- Mapa: rua central, posições ímpares à esquerda, pares à direita e endereços vazios identificados em verde.
+- Endereços fixos: alerta de produto incorreto; lista de TODOS os endereços do produto esperado com sequência 1 e saldo positivo, somando os lotes por endereço. Sequências diferentes de 1 não entram nessa lista. Ausência no relatório é informada, sem inventar localização.
+- Página Cadastro de endereços removida. Base interna preservada; endereços já registrados, encontrados no estoque ou explicitamente confirmados na importação de fixos continuam disponíveis.
+- Validade: alerta para vencidos e para vencimento até três meses de calendário, incluindo o último dia. Exemplo: de 30/11/2026 até 28/02/2027.
+- Configurações: seção Regras de armazenamento removida; parâmetros existentes preservados internamente.
+- Único perfil: Empilhador, com acesso completo. Contas existentes são migradas no carregamento, com registro de auditoria e preservação das credenciais.
+- Rolagem do menu lateral preservada.
+- Corrigido carregamento que reaplicava os vínculos fixos iniciais por cima dos vínculos já alterados.
+
+REGRAS ANTERIORES PRESERVADAS
+- Controlados regulares na Rua 03, posições ímpares, alturas 03 a 06.
+- Baixa quantidade: soma de todos os produtos e lotes do endereço inferior a 500 unidades. Exatamente 500 não gera alerta.
+- Endereços fixos anteriores preservados. Em instalação nova da distribuição pública, importe seu cadastro privado ou restaure um backup; não há vínculos internos embutidos.
+- Sem seção Operações nem sugestão de abastecimento.
+- Relatórios, inventário, histórico, contas e auditoria continuam disponíveis.
+
+IMPORTAR ENDEREÇOS FIXOS
+Abra Endereços fixos > Importar cadastro de endereços fixos.
+
+Leitura de dados: XLSX, Excel XML (inclusive extensão XLS quando o conteúdo é XML), CSV, TSV, TXT e JSON.
+Use preferencialmente os cabeçalhos Endereço e Código. Sem cabeçalhos reconhecidos, a primeira coluna é endereço e a segunda é código. A leitura do Excel utiliza a primeira aba e as primeiras dez colunas. Códigos com zeros à esquerda devem estar salvos como texto. XLS binário deve ser convertido para XLSX ou CSV no Excel.
+
+Visualização e transcrição: PDF, JPG, JPEG, PNG, WEBP, GIF e BMP. O original é exibido ao lado dos campos editáveis. Se o navegador não exibir o PDF incorporado, use o link para abrir o original em outra aba.
+
+Exemplo de texto para revisão:
+Endereço;Código
+01.01.02;10001
+01.03.02;10002
+
+Clique em Revisar alterações, confira o código atual e o novo código, marque a confirmação e clique em Aplicar. Endereços duplicados, códigos inválidos ou endereços malformados impedem a aplicação. Editar o texto invalida a revisão anterior. Os vínculos não listados são preservados. Limite: 25 MB por arquivo e 10.000 vínculos.
+
+LIMITAÇÕES DE OCR
+Não há reconhecimento automático de texto em imagens ou PDFs nesta versão offline. É necessário transcrever os endereços e códigos, ou colar texto obtido por outra ferramenta, e revisá-los antes de aplicar. Fotos desfocadas, cortes, caracteres parecidos e códigos com zeros à esquerda exigem atenção. O sistema não tenta adivinhar códigos nem associar produtos pela descrição. Esse novo importador é para cadastro de endereços fixos; a importação do relatório de estoque mantém os formatos da V3.
+
+REGRAS ATUAIS DE VAZIOS E ALTURAS
+- Cada posição conhecida possui alturas 00 a 06. Ruas e posições nunca informadas não são inventadas.
+- Cada novo relatório substitui o estoque atual. Todo endereço conhecido sem produto fica vazio, mesmo se o arquivo enviado não incluir todo o estoque físico. Confira se o arquivo representa o estoque que deseja consultar.
+- Antes do primeiro relatório, o sistema não afirma que os endereços estão vazios.
+- O histórico anterior é preservado para consulta/restauração. Saldos de importações parciais antigas já mescladas não podem ser reconstruídos; envie um relatório novo para aplicar integralmente a nova regra.
+- Capacidade e bloqueios existentes são preservados. Alturas acrescentadas começam com capacidade não informada, e não recebem sugestões automáticas sem capacidade suficiente.
+- Produtos com sequência 3 ou maior nas alturas 00 a 04 são irregulares, inclusive em endereço fixo. As alturas permitidas são 05 e 06.
+- As consultas Fora do endereço e Sequência 3+ irregular possuem pesquisa, ordenação e exportação CSV. Fora do endereço considera código incorreto no fixo, local bloqueado, controlado fora da área permitida e sequência 1 em 05/06 quando não for seu fixo.
+
+TESTES
+Testes executados em Chrome, com perfil isolado e dados fictícios, sem acessar o banco real do usuário. Incluem migração de usuários, preservação de credenciais e vínculos, regras de estoque, validade, ordenação entre páginas, menu lateral, mapa, importações com revisão e backup/restauração. Dashboard e mapa também foram conferidos visualmente. Consulte RESULTADOS_TESTES.txt para os resultados.

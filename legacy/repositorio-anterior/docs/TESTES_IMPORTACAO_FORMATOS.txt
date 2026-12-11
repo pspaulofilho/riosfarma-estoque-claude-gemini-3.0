@@ -1,0 +1,33 @@
+OK — Leitor Excel não é carregado na abertura
+OK — Leitura XLSX
+OK — Leitura XLS
+OK — Leitura XLSB
+OK — Leitura XLSM
+OK — Leitura ODS
+OK — Leitura XML
+OK — Leitura HTML
+OK — Leitura DIF
+OK — Leitura SLK
+OK — Leitura XLTX
+OK — Leitura XLTM
+OK — Leitura XLT
+OK — Reconhece colunas reordenadas, decimal e zeros à esquerda
+OK — JSON de objetos preserva registros
+OK — Datas inválidas bloqueadas
+OK — Duplicatas bloqueiam aplicação
+OK — XLSB permite escolher aba ou todas
+OK — Confirmação de revisão obrigatória
+OK — Prévia não altera estoque
+OK — Aplica todas as abas revisadas mantendo códigos
+OK — Importação CSV revisável
+OK — Importação TSV revisável
+OK — Importação TXT revisável
+OK — Importação JSON revisável
+OK — Editar texto invalida revisão anterior
+OK — Erros de dados impedem importação
+OK — PDF abre com transcrição manual
+OK — Imagem abre com transcrição manual
+OK — Formato desconhecido não é tratado como dados válidos
+OK — Arquivos não aplicados preservam estoque
+OK — Sem erros JavaScript
+OK — Leitura offline sem enviar arquivos a serviços externos

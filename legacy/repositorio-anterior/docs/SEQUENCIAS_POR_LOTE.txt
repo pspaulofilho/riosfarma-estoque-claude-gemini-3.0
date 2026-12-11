@@ -1,0 +1,11 @@
+SEQUÊNCIAS POR PRODUTO E LOTE
+
+Na próxima importação, a sequência será calculada automaticamente para cada código de produto, independentemente de uma coluna de sequência fornecida.
+1. Validade mais próxima primeiro, incluindo vencidos.
+2. Na mesma validade, maior quantidade total do lote primeiro; menor quantidade fica na sequência posterior.
+3. Empate de validade e quantidade: ordem do código do lote, apenas como desempate estável.
+A quantidade é somada em todos os endereços do lote. Um lote recebe uma única sequência em todos os seus endereços. Lotes com saldo total zero não consomem sequência. Lote é obrigatório; validades divergentes no mesmo produto/lote bloqueiam a aplicação para revisão.
+
+Cabeçalhos do WMS: Produto=código, Descrição=nome, Fornecedor=laboratório, Endereço=local no pulmão, Estoque=quantidade, Lote e Validade. Endereço de linha e Motivo segregado são ignorados. PDF ainda exige transcrição; enviar o PDF original é necessário para adaptar e validar uma extração automática.
+
+Validação: seis testes específicos de sequência e 17 testes de alturas/vazios aprovados. Dados anteriores não são reordenados até uma nova importação revisada.

@@ -1,0 +1,20 @@
+ATUALIZAÇÃO DE ACESSO E APARÊNCIA — RIOSFARMA
+
+REQUISITOS APLICADOS
+- Acesso padrão pelo usuário Rios, com a senha definida pelo proprietário na conversa. A senha inicial não está em texto simples no HTML público; o verificador usa hash PBKDF2.
+- Perfil Empilhador com acesso completo, botão sair e mostrar/ocultar senha.
+- Sem configuração inicial de novo usuário e sem formulário/operação de cadastro de usuários.
+- Estoque, vínculos fixos, históricos, auditoria e contas anteriores são preservados. A conta padrão é configurada uma vez. Alterações posteriores da senha em Minha conta são preservadas.
+- Restauração de backup disponível também na tela de login.
+- Três temas: RIOSFARMA, Escuro e Corporativo acessível. Selecione em Configurações > Aparência ou alterne pelo botão superior. A escolha permanece no navegador após sair ou fechar.
+- Cores operacionais: verde regular/vazio, azul ocupado, amarelo atenção, laranja baixa quantidade, vermelho irregularidade, vermelho-escuro prioridade máxima, roxo controlados e cinza indisponível. Textos e símbolos complementam as cores.
+- Transições de 180–220 ms em páginas, botões, gráficos, menu em telas estreitas, indicadores, progresso e notificações. As animações são desligadas quando o dispositivo solicita movimento reduzido.
+- Progresso de importação indica etapas (leitura, revisão e validação), não porcentagem de bytes transferidos.
+
+VALIDAÇÃO
+23 testes de acesso/aparência aprovados, além de 17 testes de alturas/vazios e seis de sequências por lote.
+Verificação visual dos três temas, persistência após recarregar, teclado, movimento reduzido e menu em tela de 390 px.
+O contraste textual das oito cores da legenda no tema acessível foi medido acima de 4,5:1. Isso não equivale à certificação integral WCAG 2.2 AA: não foi realizada uma auditoria completa de todas as páginas, tecnologias assistivas e cenários de uso.
+Referência: https://www.w3.org/TR/WCAG22/
+
+Esta edição continua sendo um HTML independente com dados no navegador. A alteração de aparência não migra os dados para um servidor. Os requisitos de estoque, importação e sequências definidos posteriormente nesta conversa permanecem aplicados.

@@ -1,0 +1,1 @@
+10 verificações aprovadas: sequência preservada sem ordenar por validade/quantidade; rejeição de sequência ausente, zero, negativa, fracionária e texto; cabeçalhos WMS; código com zeros; endereço correto; saldo zero preserva sequência.

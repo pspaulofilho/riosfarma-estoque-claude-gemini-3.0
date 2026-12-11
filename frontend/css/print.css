@@ -1,0 +1,24 @@
+/* RIOSFARMA — Impressão / salvar em PDF. */
+#print-area { display: none; }
+@media print {
+  body.printing > *:not(#print-area) { display: none !important; }
+  body.printing #print-area { display: block; color: #000; background: #fff; font-size: 10pt; }
+  body.printing { overflow: visible !important; background: #fff; }
+  .print-head { border-bottom: 3px solid #f7821b; margin-bottom: 8pt; padding-bottom: 4pt; }
+  .print-head h1 { color: #0b3b94; font-size: 14pt; margin: 2pt 0; }
+  .print-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .print-table th, .print-table td { border: 1px solid #999; padding: 2pt 3pt; text-align: left; overflow-wrap: anywhere; vertical-align: top; }
+  .print-table th { background: #e9efff; }
+  .print-table tr { page-break-inside: avoid; }
+  @page { margin: 12mm; }
+}
+@media print {
+  body.printing #print-area, body.printing #print-area * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-sub { font-size: 12pt; color: #0b3b94; margin: 10pt 0 3pt; }
+  .print-page .map-street, .print-page .panel, .print-page .card, .print-page .fx-card, .print-page .kpi { break-inside: avoid; box-shadow: none; }
+  .print-page .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4pt; }
+  .print-page .map-grid { font-size: 7pt; }
+  .print-page .cell { min-height: 0; padding: 1pt 2pt; }
+  .print-page .cell.dim { opacity: .25; }
+  .print-page .lead { font-size: 9pt; }
+}

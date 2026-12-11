@@ -1,0 +1,4 @@
+# XML Spreadsheet funciona sem pacotes extras. Instale para os demais formatos.
+openpyxl>=3.1,<4
+xlrd>=2.0,<3
+PyMuPDF>=1.24,<2

@@ -1,0 +1,30 @@
+{
+  "scenario": "120 registros e destinos confirmados; tabela de 5000 linhas; execução isolada no Chrome; dados fictícios",
+  "sameResults": true,
+  "measurements": [
+    {
+      "file": "baseline-performance.html",
+      "bytes": 814779,
+      "analysis": 1040.199999988079,
+      "list": 13,
+      "sort": 19.30000001192093,
+      "sortedFirst": [
+        "1",
+        "<b>Produto 4999</b>"
+      ],
+      "rendered": 51
+    },
+    {
+      "file": "RIOSFARMA_Estoque_Pulmao_V4_Local.html",
+      "bytes": 232696,
+      "analysis": 12.5,
+      "list": 4.5,
+      "sort": 12.100000023841858,
+      "sortedFirst": [
+        "1",
+        "<b>Produto 4999</b>"
+      ],
+      "rendered": 51
+    }
+  ]
+}
